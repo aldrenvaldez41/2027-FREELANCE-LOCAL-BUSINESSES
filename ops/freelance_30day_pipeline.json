@@ -43,9 +43,13 @@
         "tracking sheet"
       ],
       "asset_refs": {
-        "outreach_template": "ops/outreach_template.md"
+        "outreach_template": "ops/outreach_template.md",
+        "tracking_sheet": "ops/prospects_tracker.csv"
       },
       "missing_assets": [],
+      "notes": [
+        "Seeded with top 15 Makati/BGC dental clinics in ops/prospects_tracker.csv; add 35 more qualified clinics to hit the 50-prospect exit gate."
+      ],
       "exit_gate": "50 prospects logged in tracking sheet with gap observations",
       "next_state": "week_3"
     },
@@ -59,7 +63,8 @@
       ],
       "asset_refs": {
         "outreach_template": "ops/outreach_template.md",
-        "discovery_call_script": "ops/discovery_call_script.md"
+        "discovery_call_script": "ops/discovery_call_script.md",
+        "tracking_sheet": "ops/prospects_tracker.csv"
       },
       "missing_assets": [],
       "exit_gate": "Consistent daily pitch volume completed and discovery calls scheduled",
@@ -76,6 +81,7 @@
       ],
       "asset_refs": {
         "contract_template": "offers/Clinic_Payment_Agreement_and_Pocket_Closer.md",
+        "onboarding_checklist": "ops/onboarding_checklist.md",
         "guardrails": "ops/freelance_guardrails.yaml"
       },
       "missing_assets": [],
