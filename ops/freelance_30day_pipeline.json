@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "artifact_name": "freelance_30day_pipeline",
+    "version": "1.1.0",
+    "source_audit_status": "finalized",
+    "item_count": 4,
+    "business_profile": {
+      "jurisdiction_and_tax_entity": "Philippines - Sole Proprietor / Freelancer",
+      "target_service_niche": "Dental & Aesthetic Clinics (AI Patient Booking System)",
+      "baseline_floor_rate": "₱25,000 setup + ₱8,000/mo (or ₱5,000/mo Starter)"
+    },
+    "guardrails_ref": "ops/freelance_guardrails.yaml"
+  },
+  "states": [
+    {
+      "phase_id": "week_1",
+      "name": "Foundation",
+      "primary_objective": "Define offer and baseline infrastructure",
+      "required_outputs": [
+        "1-page service spec",
+        "contract template",
+        "invoice template",
+        "2-3 portfolio pieces"
+      ],
+      "asset_refs": {
+        "service_spec": "offers/AI_Patient_Booking_System_for_Dental_&_Aesthetic_Clinics.md",
+        "contract_template": "offers/Clinic_Payment_Agreement_and_Pocket_Closer.md"
+      },
+      "missing_assets": [],
+      "notes": [
+        "Philippines sole proprietor 1-page agreement is active in offers/Clinic_Payment_Agreement_and_Pocket_Closer.md (schedule optional Philippine legal review when scaling beyond pilot engagements)."
+      ],
+      "exit_gate": "All 4 required_outputs created and reusable",
+      "next_state": "week_2"
+    },
+    {
+      "phase_id": "week_2",
+      "name": "Pipeline",
+      "primary_objective": "Establish a target list and outreach system",
+      "required_outputs": [
+        "list of 50 qualified prospects",
+        "tested outreach template",
+        "tracking sheet"
+      ],
+      "asset_refs": {
+        "outreach_template": "ops/outreach_template.md"
+      },
+      "missing_assets": [],
+      "exit_gate": "50 prospects logged in tracking sheet with gap observations",
+      "next_state": "week_3"
+    },
+    {
+      "phase_id": "week_3",
+      "name": "Acquisition",
+      "primary_objective": "Execute daily outreach and run discovery calls",
+      "required_outputs": [
+        "5-10 tailored pitches per day",
+        "discovery call script focused on client ROI"
+      ],
+      "asset_refs": {
+        "outreach_template": "ops/outreach_template.md",
+        "discovery_call_script": "ops/discovery_call_script.md"
+      },
+      "missing_assets": [],
+      "exit_gate": "Consistent daily pitch volume completed and discovery calls scheduled",
+      "next_state": "week_4"
+    },
+    {
+      "phase_id": "week_4",
+      "name": "Optimization",
+      "primary_objective": "Close first engagement and refine delivery",
+      "required_outputs": [
+        "signed contract + deposit",
+        "documented onboarding checklist",
+        "active time-tracking"
+      ],
+      "asset_refs": {
+        "contract_template": "offers/Clinic_Payment_Agreement_and_Pocket_Closer.md",
+        "guardrails": "ops/freelance_guardrails.yaml"
+      },
+      "missing_assets": [],
+      "exit_gate": "Deposit cleared, onboarding checklist executed, effective hourly rate logging active",
+      "next_state": "complete_and_iterate"
+    }
+  ]
+}

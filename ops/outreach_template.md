@@ -1,0 +1,63 @@
+# Clinic Outbound Outreach Templates (Dental & Aesthetic Clinics)
+
+**Target Niche:** Dental & Aesthetic Clinics (Metro Manila & PH)  
+**Offer Reference:** `offers/AI_Patient_Booking_System_for_Dental_&_Aesthetic_Clinics.md`  
+**Guardrail Reference:** `ops/freelance_guardrails.yaml` (`DO_03`: concise, tailored messages identifying a specific gap in the prospect's current setup)
+
+---
+
+## 1. Pre-Send 60-Second Gap Check (Pick 1 Real Gap Before Messaging)
+
+Before sending any message, check the clinic's Facebook Page, Instagram bio, and Google Maps listing and log **one specific gap** in your tracking sheet:
+- **Gap A (Slow / Unanswered Messenger):** No instant reply after 6 PM or only a generic "We'll get back to you" message.
+- **Gap B (No Website / Slow Mobile Site):** Facebook-only presence, broken link in IG bio, or slow mobile page without a clear booking/price FAQ flow.
+- **Gap C (Inconsistent Social Posting):** Last FB/IG post was 2+ weeks ago despite active services/promos.
+
+---
+
+## 2. Primary Templates (First Touch)
+
+### Option A: Facebook Messenger / Instagram DM (Warm Taglish — Best for PH Clinics)
+
+> Hi [Clinic Name] team! Saw your page while looking at dental/aesthetic clinics in [City/Area] — love your [specific service/post, e.g., teeth whitening / facial promo].
+>
+> Quick question: noticed that [specific gap — e.g., after-hours inquiries on Messenger wait until morning / your IG bio doesn't have a mobile booking page yet].
+>
+> I built a quick 24/7 AI Receptionist + fast mobile website demo customized for **[Clinic Name]** that answers service/price FAQs in seconds and captures patient bookings straight to your front desk.
+>
+> Okay lang ba if I send over the preview link here so you can test it on your phone? No commitment at all.
+
+### Option B: Direct Email to Clinic Owner / Practice Manager (Clean English)
+
+**Subject:** Quick preview for [Clinic Name] — 24/7 patient inquiry capture
+
+> Hi Dr. [Last Name] / [Manager Name],
+>
+> I came across [Clinic Name] in [City/Area] and noticed [specific gap — e.g., patients asking about prices on Facebook after clinic hours don't get an instant reply / there's no mobile-first booking page linked on Google Maps].
+>
+> Most clinics lose 30–50% of inquiries when patients don't get a reply within 5 minutes. I put together a live working demo for **[Clinic Name]**—a fast mobile site + 24/7 AI Receptionist trained on your treatments and FAQs that sends captured leads directly to your front desk.
+>
+> Would you be open to a quick 15-minute walkthrough this week, or should I send the preview link first?
+>
+> Best,  
+> **Aldren Valdez**  
+> Aldifai | [aldifai.com](https://aldifai.com) | 09750953527
+
+---
+
+## 3. Follow-Up Sequence (3 Touches Max)
+
+### Follow-Up 1 (Day 3 — Value Bump)
+> Hi [Clinic Name] team! Just bumping this up in case it got buried in patient messages. Happy to drop the live demo link customized for [Clinic Name] right here—takes 30 seconds to test on your phone. Want me to send it?
+
+### Follow-Up 2 (Day 7 — Pilot Scarcity Angle)
+> Hi Dr. [Last Name] / [Clinic Name] team! Quick note—we're opening **3 Founding Clinic Pilot** slots in Metro Manila this month (7-day launch, Month 1 hosting & AI included free). If you'd like to see how it handles after-hours [braces/whitening/facial] inquiries for your front desk, just reply **"DEMO"** and I'll send the preview.
+
+### Follow-Up 3 (Day 14 — Polite Breakup)
+> Hi [Clinic Name] team! Totally understand how busy clinic days get—I won't flood your inbox. If capturing after-hours Messenger/website inquiries ever becomes a priority, feel free to message anytime. Wishing the clinic a great month ahead!
+
+---
+
+## 4. Daily Execution Quota (Week 3 Standard)
+- **Volume:** 5–10 tailored messages per day (never copy-paste without the real clinic name + observed gap).
+- **Logging:** Record clinic name, city, channel, observed gap, send date, and reply status in your tracking sheet immediately after sending.

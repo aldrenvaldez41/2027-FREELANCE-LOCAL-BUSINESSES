@@ -1,0 +1,85 @@
+# 15-Minute Clinic Discovery & Demo Call Script (ROI-Focused)
+
+**Target Niche:** Dental & Aesthetic Clinics  
+**Offer Reference:** `offers/AI_Patient_Booking_System_for_Dental_&_Aesthetic_Clinics.md`  
+**Closer & Agreement Reference:** `offers/Clinic_Payment_Agreement_and_Pocket_Closer.md`
+
+---
+
+## Call Objective
+1. Quantify the clinic's lost revenue from missed/slow patient inquiries.
+2. Show the live customized demo (mobile website + 24/7 AI Receptionist).
+3. Close on the **Founding Clinic Pilot (₱25,000 setup + ₱8,000/mo)**, **Full AI Growth Engine (₱55,000 setup + ₱12,000/mo)**, or downsell to **Starter Plan (₱5,000/mo, ₱0 setup)**.
+
+---
+
+## Minute 0–1: Warm Opening & Agenda
+> "Thanks for making time, Doc / [Name]! I want to respect your clinic schedule so we'll keep this strictly to 15 minutes. First, I'll ask 3 quick questions about how you currently handle Facebook/online inquiries, then I'll show you the live demo we built for [Clinic Name] on mobile, and if it makes sense, we can talk about launching it in 7 days. Sound good?"
+
+---
+
+## Minute 1–5: ROI Discovery Questions (Let Them Calculate the Value)
+Ask these in order and write down their numbers:
+
+1. **Inquiry Volume & Channel:**  
+   *"Right now, saan galing karamihan ng new patient inquiries niyo—Facebook Messenger, Instagram, or walk-ins? Roughly ilan per day?"*
+2. **After-Hours / Busy-Hours Leak:**  
+   *"What happens when a patient messages at 9 PM asking for [braces / veneers / teeth whitening / facial] rates, or when your receptionist is assisting a patient at the counter?"*
+3. **Average Patient Value (ROI Anchor):**  
+   *"Roughly magkano average value ng isang new patient for [their top treatment]?"*  
+   *(Mental math: If 1 braces/whitening/aesthetic patient is ₱5,000–₱35,000, just **1–2 saved patients per month** pays for the entire ₱8,000/mo care plan—and **1–3 saved patients** pays back the ₱25,000 pilot setup.)*
+4. **Confirm the Pain:**  
+   *"So if even 3 to 5 inquiries slip away every week dahil mabagal yung reply after hours, that's easily ₱[X]–₱[Y] in missed bookings every month. Tama ba?"*
+
+---
+
+## Minute 5–10: Live Customized Demo Walkthrough
+Show the demo live (screen share in mobile view first):
+1. **Speed & First Impression:** Show the mobile-first clinic site loading cleanly with services, branches, and click-to-book CTA.
+2. **24/7 AI Receptionist Test:** Type a realistic patient question in Taglish (e.g., *"Magkano po teeth cleaning and open ba kayo sa Sunday?"*). Point out the instant, accurate reply trained on *their* price list and FAQs.
+3. **Automatic Lead Capture:** Show the AI asking for Name, Contact Number, and Preferred Treatment/Schedule—and show the captured lead arriving cleanly in the clinic's sheet/email alert.
+4. **Pause & Check-In:**  
+   *"Seeing this in action for [Clinic Name], how would this help your front desk day-to-day?"*
+
+---
+
+## Minute 10–14: Pricing Presentation & Close
+Anchor against the ROI they just gave you:
+
+> "Since 1–2 extra booked [treatment] patients already covers this, here's how we keep it simple—no ₱15,000+/mo agency software bloat:
+> - **Founding Clinic Pilot (Limited to first 3 clinics):** **₱25,000 one-time setup** *(normally ₱45,000)*, and **Month 1 hosting & AI is free**. Starting Month 2, it's **₱8,000/month** *(or $149/mo via card)*. We launch in **7 days**.
+> - If you also want automated weekly social media posting via our **Postflare** portal, that's the **Full AI Growth Engine** at **₱55,000 setup + ₱12,000/month** *(10–14 days)*.
+>
+> Between the **Founding Clinic Pilot** and the **Full AI Growth Engine**, which one fits [Clinic Name] better right now?"
+
+*(Stop talking and wait for their answer.)*
+
+---
+
+## Objection Handling (Guardrail-Aligned)
+
+### 1. *"Medyo mabigat yung remaining 50% upfront right after launch."*
+- Use the **3-Month Pocket Closer** from `offers/Clinic_Payment_Agreement_and_Pocket_Closer.md`:
+  - 50% deposit today (₱12,500 Pilot / ₱27,500 Growth) + split remaining 50% across Months 2–4 alongside the monthly software plan.
+
+### 2. *"Gusto muna namin i-try lang nang maliit, no big setup fee."*
+- Pivot cleanly to the **Starter Plan**:
+  > "Totally fair, Doc! We have a **Starter Plan at ₱5,000/month ($89/mo), zero setup fee, cancel anytime**—you get our Postflare social scheduler + basic 24/7 Messenger FAQ auto-replies so you can test the ROI first."
+  - Direct card link: `https://aldifai.com/api/billing/checkout?plan=starter`
+
+### 3. *"Can you also add [extra custom feature outside the package]?"*
+- Apply `DONT_02` from `ops/freelance_guardrails.yaml`:
+  > "We can definitely add that as a separate add-on for ₱X, which will adjust the launch timeline by Y days—or we can launch your core booking system in 7 days first so you start capturing leads right away, then add that in Phase 2."
+
+### 4. *"Let me think about it / talk to my partner."*
+- Lock a concrete next step:
+  > "Of course! I'll send over the 1-page offer sheet and the demo link right after this call so you can show your partner. Would [Day +2] at [Time] work for a quick 5-minute check-in?"
+
+---
+
+## Minute 14–15: Lock Onboarding & Deposit
+Once they say yes:
+1. Send the 1-page agreement from `offers/Clinic_Payment_Agreement_and_Pocket_Closer.md`.
+2. Collect the **50% deposit** via **MariBank (InstaPay/PESONet)** or **GCash (09750953527)**.
+3. Request the 3 kickoff assets: **clinic logo, price list, and top FAQs/branch hours**.
+4. Confirm the target **7-day (or 10–14 day) launch date**.

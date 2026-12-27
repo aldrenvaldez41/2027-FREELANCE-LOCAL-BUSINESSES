@@ -1,0 +1,88 @@
+metadata:
+  artifact_name: freelance_guardrails
+  version: "1.1.0"
+  source_audit_status: finalized
+  item_count: 13
+  business_profile:
+    jurisdiction_and_tax_entity: "Philippines - Sole Proprietor / Freelancer"
+    target_service_niche: "Dental & Aesthetic Clinics (AI Patient Booking System)"
+    baseline_floor_rate: "₱25,000 setup + ₱8,000/mo (or ₱5,000/mo Starter)"
+  missing_inputs: []
+
+core_principles:
+  - "Treat freelance work as a service business from day one using repeatable processes for acquisition, delivery, and cash flow."
+  - "Generally, early freelance failure stems from weak operational systems rather than lack of technical skill."
+
+dos_rules:
+  positioning_and_acquisition:
+    - id: DO_01
+      rule: "Define a narrow, outcome-based offer."
+      action: "Package a specific deliverable tied to a measurable business result rather than broad skills."
+      current_offer_ref: "offers/AI_Patient_Booking_System_for_Dental_&_Aesthetic_Clinics.md"
+      examples:
+        - "24/7 AI Patient Booking System + mobile-first website for dental & aesthetic clinics"
+        - "Automated Messenger/Website AI receptionist + Postflare social portal"
+    - id: DO_02
+      rule: "Build a proof-of-work portfolio immediately."
+      action: "If paid client projects are absent, create 2-3 high-fidelity spec projects mirroring target client problems."
+      required_documentation:
+        - problem_statement
+        - decision_making_process
+        - final_deliverable
+    - id: DO_03
+      rule: "Systematize outbound outreach."
+      action: "Do not rely exclusively on job boards or freelance marketplaces. Allocate a fixed daily block to direct outreach."
+      message_standard: "Concise, tailored messages identifying a specific gap in the prospect's current setup."
+      template_ref: "ops/outreach_template.md"
+
+  operations_and_risk_mitigation:
+    - id: DO_04
+      rule: "Use written contracts for every engagement."
+      agreement_ref: "offers/Clinic_Payment_Agreement_and_Pocket_Closer.md"
+      required_clauses:
+        - exact_deliverables_and_out_of_scope_exclusions
+        - included_revision_rounds: "typically 1-2"
+        - payment_schedule_late_fees_and_kill_fees
+        - ip_transfer_contingent_on_full_payment
+      note: "Philippines jurisdiction (Civil Code of the Philippines & Electronic Commerce Act RA 8792): written and digitally signed service agreements are legally recognized; schedule a Philippine legal/CPA review when scaling past pilot engagements."
+    - id: DO_05
+      rule: "Require upfront deposits."
+      standard_split: "50% upfront to book slot / 50% upon completion"
+      exception: "Approved 3-Month Pocket Closer split for remaining 50% balance (see offers/Clinic_Payment_Agreement_and_Pocket_Closer.md) or milestone-based billing for engagements exceeding 1 month."
+    - id: DO_06
+      rule: "Standardize client onboarding."
+      required_assets:
+        - reusable_intake_form
+        - dedicated_folder_structure
+        - communication_protocol (preferred_channel, response_time_windows)
+
+  financial_and_time_management:
+    - id: DO_07
+      rule: "Separate business and personal finances."
+      action: "Route all revenue into a dedicated account (e.g., MariBank / dedicated business GCash) and immediately transfer tax reserve."
+      tax_reserve_range: "Philippines sole proprietor: set aside 8% flat income tax reserve (for gross receipts over ₱250k up to ₱3M/yr under TRAIN Law) or 20-30% buffer if using graduated rates; confirm quarterly filings with BIR/CPA."
+    - id: DO_08
+      rule: "Track effective hourly rate."
+      formula: "project_fee / total_actual_hours (including emails, revisions, admin)"
+      purpose: "Identify genuinely profitable offers vs. capacity drains."
+
+donts_constraints:
+  - id: DONT_01
+    constraint: "Avoid pure hourly billing long-term."
+    rationale: "Penalizes efficiency as speed improves."
+    allowed_exception: "Poorly defined, open-ended maintenance work."
+    preferred_transition: "Fixed-fee project pricing or value-based retainers once delivery time is predictable."
+  - id: DONT_02
+    constraint: "Never absorb scope creep silently."
+    trigger: "Client requests work outside the signed agreement."
+    required_response_template: "I can add that to the project for ₱X, which will adjust the final delivery date by Y days."
+  - id: DONT_03
+    constraint: "Prevent single anchor client concentration."
+    threshold_warning: "Client exceeds 40-50% of total revenue."
+    mitigation: "Maintain minimum pipeline and marketing activity even when fully booked."
+  - id: DONT_04
+    constraint: "Reject work for exposure or vague equity."
+    allowed_exception: "Unpaid portfolio work only for nonprofits or self-directed projects retaining full creative control and ownership."
+  - id: DONT_05
+    constraint: "Never leave communication reactive."
+    cadence: "Proactive brief weekly status updates covering completed work, next steps, and blockers."
