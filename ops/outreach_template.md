@@ -57,6 +57,18 @@ Include this 2-sentence frame right when you drop the link so prospects test the
 
 ---
 
+## 2C. Bridge to the 15-Min Discovery Call (Insert ONLY After Preview Link)
+
+Never push for a call on Message #1. Insert the 15-min call right after they engage with the preview link (when they ask *"Magkano?"*, reply *"Nice!"*, or 24 hours after viewing):
+
+### Trigger A: They Ask *"Magkano?"* / *"How Much?"* in Chat
+> Great question, Doc! Depending on whether you want the full 24/7 booking site + AI receptionist or just a starter setup, our Founding Clinic Pilot is ₱25k one-time (with a ₱5k/mo Starter option if you want to test small). Para ma-show ko rin yung backend lead alerts at exact fit for **[Clinic Name]**, open ka ba for a quick 15-min Google Meet tomorrow at **[Time A]** or **[Time B]**?
+
+### Trigger B: They Replied *"Nice!"* or Left You on Seen (24 Hours After Preview)
+> Hi Doc / [Name]! Hope you got to check the preview on your phone. Most clinics miss the best part—how the 24/7 AI actually sends the patient's Name, Number, and Treatment straight to your front desk even at 10 PM. Open for a quick 15-min walkthrough on **[Day]** at **[Time]** so I can show you the backend live?
+
+---
+
 ## 3. Follow-Up Sequence (3 Touches Max)
 
 ### Follow-Up 1 (Day 3 — Value Bump)

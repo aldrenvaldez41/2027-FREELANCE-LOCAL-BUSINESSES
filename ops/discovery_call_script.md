@@ -38,6 +38,7 @@ Ask these in order and write down their numbers:
 > *"Doc, what you're seeing here is our **Working Preview**—so you can see how fast it loads on mobile and how the 24/7 AI handles patient inquiries. Once we kick off, we upgrade this into your **Branded Launch Version**: we match your clinic's exact aesthetic (clean luxury, minimalist, or warm modern), plug in your real clinic & doctor photos, and lock in your exact treatments and FAQs—all within 7 days."*
 
 Show the demo live (screen share in mobile view first):
+*(Non-redundant rule: If they already explored the preview link on their phone, skip scrolling the homepage—spend 2–3 minutes screen-sharing ONLY what they haven't seen: the live Taglish AI chat -> captured lead arriving in the clinic's email/sheet alert, plus where their real brand photos/design go in the 7-day Branded Launch Version.)*
 1. **Speed & First Impression:** Show the mobile-first clinic site loading cleanly with services, branches, and click-to-book CTA.
 2. **24/7 AI Receptionist Test:** Type a realistic patient question in Taglish (e.g., *"Magkano po teeth cleaning and open ba kayo sa Sunday?"*). Point out the instant, accurate reply trained on *their* price list and FAQs.
 3. **Automatic Lead Capture:** Show the AI asking for Name, Contact Number, and Preferred Treatment/Schedule—and show the captured lead arriving cleanly in the clinic's sheet/email alert.
