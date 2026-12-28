@@ -34,6 +34,9 @@ Ask these in order and write down their numbers:
 ---
 
 ## Minute 5–10: Live Customized Demo Walkthrough
+**20-Second Design Frame (Say this right before sharing your screen — never call it a "template" or "rough draft"):**
+> *"Doc, what you're seeing here is our **Working Preview**—so you can see how fast it loads on mobile and how the 24/7 AI handles patient inquiries. Once we kick off, we upgrade this into your **Branded Launch Version**: we match your clinic's exact aesthetic (clean luxury, minimalist, or warm modern), plug in your real clinic & doctor photos, and lock in your exact treatments and FAQs—all within 7 days."*
+
 Show the demo live (screen share in mobile view first):
 1. **Speed & First Impression:** Show the mobile-first clinic site loading cleanly with services, branches, and click-to-book CTA.
 2. **24/7 AI Receptionist Test:** Type a realistic patient question in Taglish (e.g., *"Magkano po teeth cleaning and open ba kayo sa Sunday?"*). Point out the instant, accurate reply trained on *their* price list and FAQs.
@@ -74,6 +77,15 @@ Anchor against the ROI they just gave you:
 ### 4. *"Let me think about it / talk to my partner."*
 - Lock a concrete next step:
   > "Of course! I'll send over the 1-page offer sheet and the demo link right after this call so you can show your partner. Would [Day +2] at [Time] work for a quick 5-minute check-in?"
+
+### 5. *"Pwede ba mas aesthetic / iba yung style nito? Parang [Clinic/Brand X]?"*
+- Position your **Framer Site Fusion** workflow (`ops/framer_fusion_prompts.md`) without breaking the 7-day launch:
+  > "Yes, 100%! During onboarding, you just send me 1–2 websites or Instagram aesthetics you like plus your logo and clinic photos. We fuse that look directly onto this same fast booking engine—so you get a custom, agency-grade design without losing the speed or the 24/7 AI."
+
+### 6. *"Paano kung may gusto kaming baguhin sa design?"*
+- Enforce `DO_04` (1–2 included revision rounds) and `DONT_02` (no silent scope creep) from `ops/freelance_guardrails.yaml`:
+  > "Included sa package yung **1–2 rounds of design revisions** before we go live, so we make sure you love how it looks. We lock the visual direction on Day 1 using your reference peg so we still hit your 7-day launch cleanly."
+  - *(If they request extra pages or a full redesign after direction approval, use `DONT_02`: "I can add that to the project for ₱X, which will adjust the final delivery date by Y days.")*
 
 ---
 

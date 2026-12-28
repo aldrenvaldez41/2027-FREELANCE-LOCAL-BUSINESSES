@@ -45,6 +45,18 @@ Before sending any message, check the clinic's Facebook Page, Instagram bio, and
 
 ---
 
+## 2B. When Sending the Live Preview Link (Working Preview vs. Finished Product Framing)
+
+Include this 2-sentence frame right when you drop the link so prospects test the speed and 24/7 AI without getting distracted by placeholder photos or sample colors:
+
+### Taglish (Messenger / IG DM)
+> Here's the working preview for **[Clinic Name]**: `[PREVIEW_LINK]`. Note lang po—placeholder photos and sample layout pa 'yan so you can test the speed and 24/7 AI Receptionist on your phone right away. For your actual launch version, we customize the full design, brand colors, real clinic photos, and exact price list niyo.
+
+### Clean English (Email)
+> Here is your live working preview: `[PREVIEW_LINK]`. This preview uses sample visuals so you can immediately test the mobile booking flow and 24/7 AI Receptionist—your finished launch site will be fully tailored to **[Clinic Name]**'s brand colors, real clinic photography, doctors, and verified services.
+
+---
+
 ## 3. Follow-Up Sequence (3 Touches Max)
 
 ### Follow-Up 1 (Day 3 — Value Bump)
