@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15-Min Clinic Discovery Call Cockpit</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --accent: #4338ca;
+      --accent-soft: #eef2ff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 800;
+      min-width: 56px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .timer-display.warn { color: var(--warn); }
+    .timer-display.danger { color: var(--danger); }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #115e59; }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #3730a3; }
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: var(--danger-soft);
+    }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 4px 9px; font-size: 12px; }
+
+    /* Main Split Layout */
+    .layout {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fcfcfd;
+    }
+
+    .panel-header h2 {
+      font-size: 14px;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    /* Script Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 16px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { background: rgba(255,255,255,0.7); color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .script-section { display: none; }
+    .script-section.active { display: block; }
+
+    .script-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .script-card h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quote-box {
+      background: var(--primary-soft);
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: #0f172a;
+      margin: 8px 0;
+    }
+
+    .live-token {
+      background: #fef08a;
+      color: #713f12;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .tip-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .script-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+    .script-list li { margin-bottom: 8px; }
+
+    /* Objections Accordion */
+    details.obj-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    details.obj-item summary {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.obj-item summary::after {
+      content: "+";
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    details.obj-item[open] summary::after { content: "−"; }
+    details.obj-item .obj-body {
+      padding: 0 12px 12px;
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Live ROI Banner */
+    .roi-banner {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .roi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .roi-metric {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .roi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+    }
+
+    .roi-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #5eead4;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .roi-anchor {
+      font-size: 12.5px;
+      color: #e2e8f0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 8px;
+    }
+
+    /* Form Controls */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .field-grid, .roi-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field input[type="date"],
+    .field input[type="datetime-local"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 54px;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.2);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+
+    .checklist-item input { margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">LIVE CALL COCKPIT</span>
+      <h1>15-Min Dental &amp; Aesthetic Clinic Discovery</h1>
+    </div>
+    <div class="timer-box">
+      <span id="timerDisplay" class="timer-display">15:00</span>
+      <button id="timerToggle" class="btn btn-primary btn-sm" type="button">Start</button>
+      <button id="timerReset" class="btn btn-sm" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT PANE: LIVE SCRIPT -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Live Script (Auto-Personalized)</h2>
+        <span style="font-size:12px; color:var(--text-muted);">Keep off screen-share</span>
+      </div>
+
+      <nav class="tabs" id="scriptTabs">
+        <button class="tab-btn active" data-tab="opening">0–1m Opening</button>
+        <button class="tab-btn" data-tab="roi">1–5m ROI Qs</button>
+        <button class="tab-btn" data-tab="demo">5–10m Demo</button>
+        <button class="tab-btn" data-tab="close">10–14m Close</button>
+        <button class="tab-btn" data-tab="objections">Objections (6)</button>
+        <button class="tab-btn" data-tab="lock">14–15m Lock</button>
+      </nav>
+
+      <div class="panel-body">
+        <!-- TAB 1: OPENING -->
+        <div class="script-section active" id="tab-opening">
+          <div class="script-card">
+            <h3>Minute 0–1: Warm Opening &amp; Agenda</h3>
+            <div class="quote-box">
+              "Thanks for making time, <span class="live-token" data-bind="decisionMaker">Doc / [Name]</span>! I want to respect your clinic schedule so we'll keep this strictly to 15 minutes. First, I'll ask 3 quick questions about how you currently handle Facebook/online inquiries, then I'll show you the live demo we built for <span class="live-token" data-bind="clinicName">[Clinic Name]</span> on mobile, and if it makes sense, we can talk about launching it in 7 days. Sound good?"
+            </div>
+            <div class="tip-note">
+              <strong>3-Second Note-Taking Heads-Up:</strong> "Doc, I'll just jot down a few quick notes on my screen as we talk so I don't miss any details."
+            </div>
+          </div>
+          <div class="script-card">
+            <h3>Call Objective</h3>
+            <ol class="script-list">
+              <li>Quantify the clinic's lost revenue from missed/slow patient inquiries.</li>
+              <li>Show the live customized demo (mobile website + 24/7 AI Receptionist).</li>
+              <li>Close on <strong>Founding Clinic Pilot (₱25,000 + ₱8,000/mo)</strong>, <strong>Full AI Growth Engine (₱55,000 + ₱12,000/mo)</strong>, or downsell to <strong>Starter Plan (₱5,000/mo, ₱0 setup)</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- TAB 2: ROI DISCOVERY -->
+        <div class="script-section" id="tab-roi">
+          <div class="script-card">
+            <h3>Minute 1–5: ROI Discovery Questions</h3>
+            <ol class="script-list">
+              <li>
+                <strong>Inquiry Volume &amp; Channel:</strong><br/>
+                <em>"Right now, saan galing karamihan ng new patient inquiries niyo—Facebook Messenger, Instagram, or walk-ins? Roughly ilan per day?"</em>
+              </li>
+              <li>
+                <strong>After-Hours / Busy-Hours Leak:</strong><br/>
+                <em>"What happens when a patient messages at 9 PM asking for <span class="live-token" data-bind="treatment">braces / veneers / whitening</span> rates, or when your receptionist is assisting a patient at the counter?"</em>
+              </li>
+              <li>
+                <strong>Average Patient Value (ROI Anchor):</strong><br/>
+                <em>"Roughly magkano average value ng isang new patient for <span class="live-token" data-bind="treatment">your top treatment</span>?"</em>
+              </li>
+              <li>
+                <strong>Confirm the Pain (Auto-Filled):</strong>
+                <div class="quote-box">
+                  "So if even <span class="live-token" data-bind="missedPerWeek">3–5</span> inquiries slip away every week dahil mabagal yung reply after hours, that's easily <span class="live-token" data-bind="monthlyLeakText">₱[X]</span> in missed bookings every month. Tama ba?"
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- TAB 3: DEMO -->
+        <div class="script-section" id="tab-demo">
+          <div class="script-card">
+            <h3>20-Second Design Frame (Say BEFORE Screen-Sharing)</h3>
+            <div class="quote-box">
+              "Doc, what you're seeing here is our <strong>Working Preview</strong>—so you can see how fast it loads on mobile and how the 24/7 AI handles patient inquiries. Once we kick off, we upgrade this into your <strong>Branded Launch Version</strong>: we match your clinic's exact aesthetic (clean luxury, minimalist, or warm modern), plug in your real clinic &amp; doctor photos, and lock in your exact treatments and FAQs—all within 7 days."
+            </div>
+            <div class="tip-note">
+              <strong>Non-Redundant Rule:</strong> If they already explored the link on their phone, skip scrolling the homepage—spend 2–3 mins showing ONLY the live Taglish AI chat → captured lead arriving in email/sheet alert + where their real brand photos go.
+            </div>
+          </div>
+          <div class="script-card">
+            <h3>Demo Walkthrough Checklist (Mobile View First)</h3>
+            <label class="checklist-item"><input type="checkbox" /> <span><strong>Speed &amp; First Impression:</strong> Mobile-first site, services, branches, click-to-book CTA.</span></label>
+            <label class="checklist-item"><input type="checkbox" /> <span><strong>24/7 Taglish AI Test:</strong> Type <em>"Magkano po teeth cleaning and open ba kayo sa Sunday?"</em></span></label>
+            <label class="checklist-item"><input type="checkbox" /> <span><strong>Lead Capture Alert:</strong> Show Name, Contact Number, Preferred Treatment landing cleanly in Sheet/Email.</span></label>
+            <label class="checklist-item"><input type="checkbox" /> <span><strong>Pause &amp; Check-In:</strong> <em>"Seeing this in action for <span class="live-token" data-bind="clinicName">[Clinic Name]</span>, how would this help your front desk day-to-day?"</em></span></label>
+          </div>
+        </div>
+
+        <!-- TAB 4: CLOSE -->
+        <div class="script-section" id="tab-close">
+          <div class="script-card">
+            <h3>Minute 10–14: Pricing Presentation &amp; Close</h3>
+            <div class="quote-box">
+              "Since <span class="live-token" data-bind="paybackMonthly">1–2</span> extra booked <span class="live-token" data-bind="treatment">treatment</span> patient(s) already covers this, here's how we keep it simple—no ₱15,000+/mo agency software bloat:<br/><br/>
+              • <strong>Founding Clinic Pilot (First 3 clinics):</strong> <strong>₱25,000 one-time setup</strong> <em>(normally ₱45,000)</em>, and <strong>Month 1 hosting &amp; AI is free</strong>. Starting Month 2, it's <strong>₱8,000/month</strong> <em>(or $149/mo via card)</em>. We launch in <strong>7 days</strong>.<br/>
+              • If you also want automated weekly social media posting via our <strong>Postflare</strong> portal, that's the <strong>Full AI Growth Engine</strong> at <strong>₱55,000 setup + ₱12,000/month</strong> <em>(10–14 days)</em>.<br/><br/>
+              Between the <strong>Founding Clinic Pilot</strong> and the <strong>Full AI Growth Engine</strong>, which one fits <span class="live-token" data-bind="clinicName">[Clinic Name]</span> better right now?"
+            </div>
+            <div class="tip-note">
+              <strong>Rule:</strong> Stop talking and wait for their answer.
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: OBJECTIONS -->
+        <div class="script-section" id="tab-objections">
+          <details class="obj-item" open>
+            <summary>1. "Medyo mabigat yung remaining 50% upfront right after launch."</summary>
+            <div class="obj-body">
+              Use the <strong>3-Month Pocket Closer</strong>: 50% deposit today (<strong>₱12,500 Pilot</strong> / <strong>₱27,500 Growth</strong>) + split remaining 50% across Months 2–4 alongside the monthly software plan.
+            </div>
+          </details>
+          <details class="obj-item">
+            <summary>2. "Gusto muna namin i-try lang nang maliit, no big setup fee."</summary>
+            <div class="obj-body">
+              <em>"Totally fair, Doc! We have a <strong>Starter Plan at ₱5,000/month ($89/mo), zero setup fee, cancel anytime</strong>—you get our Postflare social scheduler + basic 24/7 Messenger FAQ auto-replies so you can test the ROI first."</em><br/>
+              <div class="tip-note">Direct card link: <code>https://aldifai.com/api/billing/checkout?plan=starter</code></div>
+            </div>
+          </details>
+          <details class="obj-item">
+            <summary>3. "Can you also add [extra custom feature outside package]?"</summary>
+            <div class="obj-body">
+              <strong>Guardrail DONT_02:</strong> <em>"We can definitely add that as a separate add-on for ₱X, which will adjust the launch timeline by Y days—or we can launch your core booking system in 7 days first so you start capturing leads right away, then add that in Phase 2."</em>
+            </div>
+          </details>
+          <details class="obj-item">
+            <summary>4. "Let me think about it / talk to my partner."</summary>
+            <div class="obj-body">
+              <em>"Of course! I'll send over the 1-page offer sheet and the demo link right after this call so you can show your partner. Would [Day +2] at [Time] work for a quick 5-minute check-in?"</em>
+            </div>
+          </details>
+          <details class="obj-item">
+            <summary>5. "Pwede ba mas aesthetic / iba yung style nito? Parang [Brand X]?"</summary>
+            <div class="obj-body">
+              <em>"Yes, 100%! During onboarding, you just send me 1–2 websites or Instagram aesthetics you like plus your logo and clinic photos. We fuse that look directly onto this same fast booking engine—so you get a custom, agency-grade design without losing the speed or the 24/7 AI."</em>
+            </div>
+          </details>
+          <details class="obj-item">
+            <summary>6. "Paano kung may gusto kaming baguhin sa design?"</summary>
+            <div class="obj-body">
+              <strong>Guardrail DO_04 + DONT_02:</strong> <em>"Included sa package yung <strong>1–2 rounds of design revisions</strong> before we go live, so we make sure you love how it looks. We lock the visual direction on Day 1 using your reference peg so we still hit your 7-day launch cleanly."</em>
+            </div>
+          </details>
+        </div>
+
+        <!-- TAB 6: LOCK -->
+        <div class="script-section" id="tab-lock">
+          <div class="script-card">
+            <h3>Minute 14–15: Lock Onboarding &amp; Deposit</h3>
+            <label class="checklist-item"><input type="checkbox" /> <span>Send 1-page agreement (<code>offers/Clinic_Payment_Agreement_and_Pocket_Closer.md</code>)</span></label>
+            <label class="checklist-item"><input type="checkbox" /> <span>Collect <strong>50% deposit</strong> via <strong>MariBank (InstaPay/PESONet)</strong> or <strong>GCash (09750953527)</strong></span></label>
+            <label class="checklist-item"><input type="checkbox" /> <span>Request 3 kickoff assets: <strong>Clinic Logo, Price List, Top FAQs &amp; Branch Hours</strong></span></label>
+            <label class="checklist-item"><input type="checkbox" /> <span>Confirm target <strong>7-day</strong> (Pilot) or <strong>10–14 day</strong> (Growth) launch date</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: 8-FIELD FORM & AUTO ROI -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Live Call Capture Form (Auto-Saved)</h2>
+        <span id="saveStatus" style="font-size:12px; color:var(--primary); font-weight:600;">Ready</span>
+      </div>
+
+      <div class="panel-body">
+        <!-- LIVE AUTO ROI BANNER -->
+        <div class="roi-banner">
+          <div class="roi-grid">
+            <div class="roi-metric">
+              <div class="roi-label">Monthly Missed Leak</div>
+              <div class="roi-val" id="roiMonthly">₱0</div>
+            </div>
+            <div class="roi-metric">
+              <div class="roi-label">Annualized Leak</div>
+              <div class="roi-val" id="roiAnnual">₱0</div>
+            </div>
+            <div class="roi-metric">
+              <div class="roi-label">Pilot Break-Even</div>
+              <div class="roi-val" id="roiBreakeven">—</div>
+            </div>
+          </div>
+          <div class="roi-anchor" id="roiAnchorLine">
+            Enter <strong>Avg Patient Value</strong> and <strong>Missed Leads / Week</strong> below to auto-fill your live pitch numbers.
+          </div>
+        </div>
+
+        <form id="callForm" autocomplete="off">
+          <!-- 1. Clinic & Decision Maker -->
+          <div class="field-grid">
+            <div class="field">
+              <label for="clinicName">1a. Clinic Name</label>
+              <input id="clinicName" type="text" placeholder="e.g., SmileHQ Dental Clinic" />
+            </div>
+            <div class="field">
+              <label for="decisionMaker">1b. Decision Maker (Name / Role)</label>
+              <input id="decisionMaker" type="text" placeholder="e.g., Doc Carla (Owner)" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="callDate">Call Date</label>
+              <input id="callDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="partnerApproval">Partner Approval Needed?</label>
+              <input id="partnerApproval" type="text" placeholder="No / Yes — Partner name" />
+            </div>
+          </div>
+
+          <!-- 2. Inquiry Channel & Volume -->
+          <div class="field">
+            <label>2. Main Inquiry Channel &amp; Daily Volume</label>
+            <div class="chip-row" id="channelChips">
+              <span class="chip" data-val="FB Messenger">FB Messenger</span>
+              <span class="chip" data-val="Instagram">Instagram</span>
+              <span class="chip" data-val="Walk-ins">Walk-ins</span>
+              <span class="chip" data-val="Website">Website</span>
+              <span class="chip" data-val="Phone / Viber">Phone / Viber</span>
+            </div>
+            <input id="dailyVolume" type="text" style="margin-top:6px;" placeholder="Roughly how many inquiries/day? (e.g., ~15–20/day)" />
+          </div>
+
+          <!-- 3. After-Hours / Busy-Hours Leak -->
+          <div class="field">
+            <label for="afterHoursLeak">3. After-Hours / Busy-Hours Leak</label>
+            <textarea id="afterHoursLeak" placeholder="What happens at 9 PM or when receptionist is assisting a patient?"></textarea>
+          </div>
+
+          <!-- 4 & 5. ROI Inputs -->
+          <div class="field-grid">
+            <div class="field">
+              <label for="treatment">4a. Top Treatment</label>
+              <input id="treatment" type="text" placeholder="e.g., Braces / Veneers / Whitening" />
+              <div class="chip-row">
+                <span class="chip preset-treatment" data-name="Braces" data-val="35000">Braces ₱35k</span>
+                <span class="chip preset-treatment" data-name="Veneers" data-val="25000">Veneers ₱25k</span>
+                <span class="chip preset-treatment" data-name="Whitening" data-val="8000">Whitening ₱8k</span>
+                <span class="chip preset-treatment" data-name="Facial / Laser" data-val="5000">Facial ₱5k</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="avgValue">4b. Avg Patient Value (₱)</label>
+              <input id="avgValue" type="number" min="0" step="500" placeholder="e.g., 15000" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="missedPerWeek">5. Estimated Missed Leads / Week</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input id="missedPerWeek" type="number" min="0" step="1" placeholder="e.g., 4" style="max-width:140px;" />
+              <div class="chip-row" style="margin-top:0;">
+                <span class="chip preset-missed" data-val="2">2/wk</span>
+                <span class="chip preset-missed" data-val="3">3/wk</span>
+                <span class="chip preset-missed" data-val="5">5/wk</span>
+                <span class="chip preset-missed" data-val="8">8/wk</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Aesthetic Peg -->
+          <div class="field">
+            <label for="aestheticPeg">6. Aesthetic Peg / Design Notes</label>
+            <div class="chip-row" style="margin-bottom:6px;">
+              <span class="chip preset-style" data-val="Clean Luxury">Clean Luxury</span>
+              <span class="chip preset-style" data-val="Minimalist">Minimalist</span>
+              <span class="chip preset-style" data-val="Warm Modern">Warm Modern</span>
+            </div>
+            <input id="aestheticPeg" type="text" placeholder="Style + any IG/website reference they like" />
+          </div>
+
+          <!-- 7. Key Objection -->
+          <div class="field">
+            <label for="objection">7. Key Objection / Hesitation (Exact Quote)</label>
+            <textarea id="objection" placeholder='e.g., "Need to check with my co-owner first, medyo tight cashflow this week"'></textarea>
+          </div>
+
+          <!-- 8. Outcome & Next Step -->
+          <div class="field-grid">
+            <div class="field">
+              <label for="packageInterest">8a. Package Interest</label>
+              <select id="packageInterest">
+                <option value="">Select package / outcome...</option>
+                <option value="Founding Clinic Pilot (₱25k + ₱8k/mo)">Founding Clinic Pilot (₱25k + ₱8k/mo)</option>
+                <option value="Founding Clinic Pilot + 3-Mo Pocket Closer">Founding Clinic Pilot + 3-Mo Pocket Closer</option>
+                <option value="Full AI Growth Engine (₱55k + ₱12k/mo)">Full AI Growth Engine (₱55k + ₱12k/mo)</option>
+                <option value="Full AI Growth Engine + 3-Mo Pocket Closer">Full AI Growth Engine + 3-Mo Pocket Closer</option>
+                <option value="Starter Plan (₱5k/mo, ₱0 setup)">Starter Plan (₱5k/mo, ₱0 setup)</option>
+                <option value="Follow-Up / Partner Review">Follow-Up / Partner Review</option>
+                <option value="Not a Fit / Closed Lost">Not a Fit / Closed Lost</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="followupDate">8b. Next Step / Follow-Up Date</label>
+              <input id="followupDate" type="datetime-local" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="nextStepNote">8c. Next Action Note</label>
+            <input id="nextStepNote" type="text" placeholder="e.g., Sent 1-page offer + demo link; 5-min check-in on Thu 2 PM" />
+          </div>
+
+          <!-- EXPORT ACTIONS -->
+          <div class="export-bar">
+            <button type="button" class="btn btn-primary" id="copyMdBtn">Copy Markdown Note</button>
+            <button type="button" class="btn btn-accent" id="downloadMdBtn">Download .md File</button>
+            <button type="button" class="btn" id="copyTrackerBtn">Copy Tracker Summary</button>
+            <button type="button" class="btn btn-danger" id="resetFormBtn" style="margin-left:auto;">New Call / Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    const STORAGE_KEY = "aldifai_clinic_discovery_cockpit_v1";
+    const fields = [
+      "clinicName", "decisionMaker", "callDate", "partnerApproval",
+      "dailyVolume", "afterHoursLeak", "treatment", "avgValue",
+      "missedPerWeek", "aestheticPeg", "objection", "packageInterest",
+      "followupDate", "nextStepNote"
+    ];
+
+    let selectedChannels = [];
+
+    function fmtPeso(num) {
+      if (!num || isNaN(num)) return "₱0";
+      return "₱" + Math.round(num).toLocaleString("en-PH");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    // Tabs
+    document.querySelectorAll("#scriptTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#scriptTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".script-section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Timer (15:00)
+    let totalSec = 15 * 60;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerToggle = document.getElementById("timerToggle");
+
+    function renderTimer() {
+      const m = Math.floor(Math.abs(totalSec) / 60);
+      const s = Math.abs(totalSec) % 60;
+      const prefix = totalSec < 0 ? "-" : "";
+      timerDisplay.textContent = `${prefix}${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      timerDisplay.classList.remove("warn", "danger");
+      if (totalSec <= 0) timerDisplay.classList.add("danger");
+      else if (totalSec <= 180) timerDisplay.classList.add("warn");
+    }
+
+    timerToggle.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggle.textContent = "Resume";
+      } else {
+        timerInterval = setInterval(() => {
+          totalSec--;
+          renderTimer();
+        }, 1000);
+        timerToggle.textContent = "Pause";
+      }
+    });
+
+    document.getElementById("timerReset").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      totalSec = 15 * 60;
+      timerToggle.textContent = "Start";
+      renderTimer();
+    });
+
+    // Live ROI + Token Binding
+    function updateComputed() {
+      const clinic = document.getElementById("clinicName").value.trim() || "[Clinic Name]";
+      const dm = document.getElementById("decisionMaker").value.trim() || "Doc / [Name]";
+      const treatment = document.getElementById("treatment").value.trim() || "braces / veneers / whitening";
+      const avgVal = parseFloat(document.getElementById("avgValue").value) || 0;
+      const missedWk = parseFloat(document.getElementById("missedPerWeek").value) || 0;
+
+      const monthlyLeak = missedWk * 4 * avgVal;
+      const annualLeak = monthlyLeak * 12;
+      const patientsForMonthly = avgVal > 0 ? Math.max(1, Math.ceil(8000 / avgVal)) : null;
+      const patientsForPilot = avgVal > 0 ? Math.max(1, Math.ceil(25000 / avgVal)) : null;
+
+      document.getElementById("roiMonthly").textContent = fmtPeso(monthlyLeak);
+      document.getElementById("roiAnnual").textContent = fmtPeso(annualLeak);
+      document.getElementById("roiBreakeven").textContent = patientsForPilot ? `${patientsForPilot} patient${patientsForPilot > 1 ? "s" : ""}` : "—";
+
+      const anchorEl = document.getElementById("roiAnchorLine");
+      if (avgVal > 0 && missedWk > 0) {
+        anchorEl.innerHTML = `Only <strong>${patientsForMonthly} saved patient${patientsForMonthly > 1 ? "s" : ""}/mo</strong> covers the ₱8,000/mo plan — and <strong>${patientsForPilot} saved patient${patientsForPilot > 1 ? "s" : ""}</strong> pays back the entire ₱25,000 Pilot setup.`;
+      } else if (avgVal > 0) {
+        anchorEl.innerHTML = `At <strong>${fmtPeso(avgVal)}/patient</strong>, just <strong>${patientsForMonthly} saved patient${patientsForMonthly > 1 ? "s" : ""}/mo</strong> covers ₱8,000/mo. Add missed leads/week to see total monthly leak.`;
+      } else {
+        anchorEl.innerHTML = `Enter <strong>Avg Patient Value</strong> and <strong>Missed Leads / Week</strong> below to auto-fill your live pitch numbers.`;
+      }
+
+      // Bind tokens into script
+      document.querySelectorAll('[data-bind="clinicName"]').forEach(el => el.textContent = clinic);
+      document.querySelectorAll('[data-bind="decisionMaker"]').forEach(el => el.textContent = dm);
+      document.querySelectorAll('[data-bind="treatment"]').forEach(el => el.textContent = treatment);
+      document.querySelectorAll('[data-bind="missedPerWeek"]').forEach(el => el.textContent = missedWk > 0 ? `${missedWk}` : "3–5");
+      document.querySelectorAll('[data-bind="monthlyLeakText"]').forEach(el => el.textContent = monthlyLeak > 0 ? fmtPeso(monthlyLeak) : "₱[X]");
+      document.querySelectorAll('[data-bind="paybackMonthly"]').forEach(el => el.textContent = patientsForMonthly ? `${patientsForMonthly}` : "1–2");
+    }
+
+    function saveState() {
+      const data = { channels: selectedChannels };
+      fields.forEach(id => data[id] = document.getElementById(id).value);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        document.getElementById("saveStatus").textContent = "Saved locally";
+      } catch (e) {}
+      updateComputed();
+    }
+
+    function loadState() {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("callDate").value = today;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          fields.forEach(id => {
+            if (data[id] !== undefined && data[id] !== "") {
+              document.getElementById(id).value = data[id];
+            }
+          });
+          selectedChannels = Array.isArray(data.channels) ? data.channels : [];
+          document.querySelectorAll("#channelChips .chip").forEach(ch => {
+            ch.classList.toggle("selected", selectedChannels.includes(ch.dataset.val));
+          });
+        }
+      } catch (e) {}
+      updateComputed();
+    }
+
+    fields.forEach(id => {
+      document.getElementById(id).addEventListener("input", saveState);
+      document.getElementById(id).addEventListener("change", saveState);
+    });
+
+    // Channel chips
+    document.querySelectorAll("#channelChips .chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        const val = ch.dataset.val;
+        if (selectedChannels.includes(val)) {
+          selectedChannels = selectedChannels.filter(c => c !== val);
+          ch.classList.remove("selected");
+        } else {
+          selectedChannels.push(val);
+          ch.classList.add("selected");
+        }
+        saveState();
+      });
+    });
+
+    // Preset treatment chips
+    document.querySelectorAll(".preset-treatment").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.getElementById("treatment").value = ch.dataset.name;
+        document.getElementById("avgValue").value = ch.dataset.val;
+        saveState();
+      });
+    });
+
+    // Preset missed/wk chips
+    document.querySelectorAll(".preset-missed").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.getElementById("missedPerWeek").value = ch.dataset.val;
+        saveState();
+      });
+    });
+
+    // Preset aesthetic style chips
+    document.querySelectorAll(".preset-style").forEach(ch => {
+      ch.addEventListener("click", () => {
+        const input = document.getElementById("aestheticPeg");
+        const cur = input.value.trim();
+        if (!cur) input.value = ch.dataset.val;
+        else if (!cur.includes(ch.dataset.val)) input.value = `${ch.dataset.val} — ${cur}`;
+        saveState();
+      });
+    });
+
+    // Build Markdown Output
+    function buildMarkdown() {
+      const clinic = document.getElementById("clinicName").value.trim() || "[Clinic Name]";
+      const dm = document.getElementById("decisionMaker").value.trim() || "[Name / Role]";
+      const callDate = document.getElementById("callDate").value || new Date().toISOString().slice(0, 10);
+      const partner = document.getElementById("partnerApproval").value.trim() || "No";
+      const channels = selectedChannels.length ? selectedChannels.join(", ") : "[Channel]";
+      const dailyVol = document.getElementById("dailyVolume").value.trim() || "[X]/day";
+      const leak = document.getElementById("afterHoursLeak").value.trim() || "[Notes]";
+      const treatment = document.getElementById("treatment").value.trim() || "[Top Treatment]";
+      const avgVal = parseFloat(document.getElementById("avgValue").value) || 0;
+      const missedWk = parseFloat(document.getElementById("missedPerWeek").value) || 0;
+      const monthlyLeak = missedWk * 4 * avgVal;
+      const pMonthly = avgVal > 0 ? Math.max(1, Math.ceil(8000 / avgVal)) : "[X]";
+      const pPilot = avgVal > 0 ? Math.max(1, Math.ceil(25000 / avgVal)) : "[Y]";
+      const peg = document.getElementById("aestheticPeg").value.trim() || "[None mentioned]";
+      const objection = document.getElementById("objection").value.trim() || "None";
+      const pkg = document.getElementById("packageInterest").value || "[Pending]";
+      const followup = document.getElementById("followupDate").value ? document.getElementById("followupDate").value.replace("T", " ") : "[TBD]";
+      const nextStep = document.getElementById("nextStepNote").value.trim() || "[Next action]";
+
+      return `# Discovery Call Notes — ${clinic}
+- **Date:** ${callDate}
+- **1. Clinic & Decision Maker:** ${dm} | **Partner Approval Needed?** ${partner}
+- **2. Inquiry Channel & Daily Volume:** ${channels} — ${dailyVol}
+- **3. After-Hours / Busy-Hours Leak:** ${leak}
+- **4. Top Treatment & Avg Patient Value:** ${treatment} — ${fmtPeso(avgVal)}
+- **5. Estimated Missed Leads / Week & Monthly Leak:** ${missedWk}/week × 4 × ${fmtPeso(avgVal)} = **${fmtPeso(monthlyLeak)}/mo** (${fmtPeso(monthlyLeak * 12)}/yr)
+  - *ROI Anchor:* Only **${pMonthly}** saved patient(s)/mo covers the ₱8,000/mo plan; **${pPilot}** covers the ₱25,000 Pilot setup.
+- **6. Aesthetic Peg / Design Notes:** ${peg}
+- **7. Key Objection (Exact Quote):** "${objection}"
+- **8. Outcome, Package & Next Step:**
+  - **Package Interest:** ${pkg}
+  - **Follow-Up Date/Time:** ${followup}
+  - **Next Action:** ${nextStep}
+  - **Tracker Sync (\`ops/prospects_tracker.csv\`):** [ ] Updated \`discovery_call_date\`, \`package_interest\`, and \`notes\`
+`;
+    }
+
+    function buildTrackerSummary() {
+      const callDate = document.getElementById("callDate").value || new Date().toISOString().slice(0, 10);
+      const pkg = document.getElementById("packageInterest").value || "Pending";
+      const dm = document.getElementById("decisionMaker").value.trim() || "Owner";
+      const treatment = document.getElementById("treatment").value.trim() || "Core treatment";
+      const avgVal = parseFloat(document.getElementById("avgValue").value) || 0;
+      const missedWk = parseFloat(document.getElementById("missedPerWeek").value) || 0;
+      const monthlyLeak = missedWk * 4 * avgVal;
+      const objection = document.getElementById("objection").value.trim();
+      const nextStep = document.getElementById("nextStepNote").value.trim();
+      const followup = document.getElementById("followupDate").value ? document.getElementById("followupDate").value.replace("T", " ") : "";
+
+      const parts = [
+        `DM: ${dm}`,
+        `Leak: ~${fmtPeso(monthlyLeak)}/mo (${missedWk}/wk × ${treatment} @ ${fmtPeso(avgVal)})`,
+        objection ? `Obj: ${objection}` : null,
+        nextStep ? `Next: ${nextStep}` : null,
+        followup ? `FU: ${followup}` : null
+      ].filter(Boolean);
+
+      return `${callDate} | ${pkg} | ${parts.join(" ; ")}`;
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(successMsg);
+      }
+    }
+
+    document.getElementById("copyMdBtn").addEventListener("click", () => {
+      copyText(buildMarkdown(), "Markdown call notes copied!");
+    });
+
+    document.getElementById("copyTrackerBtn").addEventListener("click", () => {
+      copyText(buildTrackerSummary(), "Tracker summary copied for prospects_tracker.csv!");
+    });
+
+    document.getElementById("downloadMdBtn").addEventListener("click", () => {
+      const callDate = document.getElementById("callDate").value || new Date().toISOString().slice(0, 10);
+      const slug = (document.getElementById("clinicName").value.trim() || "clinic")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      const filename = `${callDate}_${slug}.md`;
+      const blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    });
+
+    document.getElementById("resetFormBtn").addEventListener("click", () => {
+      if (!confirm("Start a new call? This clears the current form fields.")) return;
+      fields.forEach(id => document.getElementById(id).value = "");
+      document.getElementById("callDate").value = new Date().toISOString().slice(0, 10);
+      selectedChannels = [];
+      document.querySelectorAll("#channelChips .chip").forEach(ch => ch.classList.remove("selected"));
+      localStorage.removeItem(STORAGE_KEY);
+      updateComputed();
+      showToast("Form reset for next clinic call");
+    });
+
+    loadState();
+    renderTimer();
+  </script>
+</body>
+</html>

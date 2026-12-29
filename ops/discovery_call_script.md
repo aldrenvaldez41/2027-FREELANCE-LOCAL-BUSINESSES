@@ -2,7 +2,8 @@
 
 **Target Niche:** Dental & Aesthetic Clinics  
 **Offer Reference:** `offers/AI_Patient_Booking_System_for_Dental_&_Aesthetic_Clinics.md`  
-**Closer & Agreement Reference:** `offers/Clinic_Payment_Agreement_and_Pocket_Closer.md`
+**Closer & Agreement Reference:** `offers/Clinic_Payment_Agreement_and_Pocket_Closer.md`  
+**Live Call Cockpit (Interactive Form + Auto ROI):** `ops/discovery_call_cockpit.html`
 
 ---
 
@@ -96,3 +97,26 @@ Once they say yes:
 2. Collect the **50% deposit** via **MariBank (InstaPay/PESONet)** or **GCash (09750953527)**.
 3. Request the 3 kickoff assets: **clinic logo, price list, and top FAQs/branch hours**.
 4. Confirm the target **7-day (or 10–14 day) launch date**.
+
+---
+
+## Live Call Capture Card (8-Field Form)
+> **Best Practice:** Open `ops/discovery_call_cockpit.html` on a second screen/split window during the call (for live ROI auto-math + 1-click export), OR duplicate this block into `ops/call_notes/YYYY-MM-DD_clinic-name.md`. Never overwrite this master script. Give a 3-second heads-up: *"Doc, I'll just jot down a few quick notes so I don't miss any details."*
+
+```markdown
+# Discovery Call Notes — [Clinic Name]
+- **Date:** YYYY-MM-DD
+- **1. Clinic & Decision Maker:** [Name / Role] | **Partner Approval Needed?** [Yes / No — Partner Name]
+- **2. Inquiry Channel & Daily Volume:** [FB Messenger / IG / Walk-ins / Website] — ~[X] inquiries/day
+- **3. After-Hours / Busy-Hours Leak:** [What happens at 9 PM or when receptionist is busy?]
+- **4. Top Treatment & Avg Patient Value:** [e.g., Braces / Veneers / Whitening] — ₱[Avg Value]
+- **5. Estimated Missed Leads / Week & Monthly Leak:** [X]/week × 4 × ₱[Avg Value] = **₱[Monthly Leak]/mo**
+  - *ROI Anchor:* Only **[ceil(8000 / Avg Value)]** saved patient(s)/mo covers the ₱8,000/mo plan; **[ceil(25000 / Avg Value)]** covers the ₱25,000 Pilot setup.
+- **6. Aesthetic Peg / Design Notes:** [Clean Luxury / Minimalist / Warm Modern | Reference IG or URL]
+- **7. Key Objection (Exact Quote):** "[Exact words they used]"
+- **8. Outcome, Package & Next Step:**
+  - **Package Interest:** [Founding Clinic Pilot ₱25k+₱8k/mo | Full AI Growth Engine ₱55k+₱12k/mo | Starter ₱5k/mo | 3-Mo Pocket Closer]
+  - **Next Step & Follow-Up Date/Time:** [e.g., Send 1-page offer + demo link; 5-min check-in on Day +2 at 2:00 PM]
+  - **Tracker Sync (`ops/prospects_tracker.csv`):** [ ] Updated `discovery_call_date`, `package_interest`, and `notes`
+```
+
