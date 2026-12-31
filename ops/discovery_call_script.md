@@ -65,7 +65,7 @@ Anchor against the ROI they just gave you:
 
 ### 1. *"Medyo mabigat yung remaining 50% upfront right after launch."*
 - Use the **3-Month Pocket Closer** from `offers/Clinic_Payment_Agreement_and_Pocket_Closer.md`:
-  - 50% deposit today (₱12,500 Pilot / ₱27,500 Growth) + split remaining 50% across Months 2–4 alongside the monthly software plan.
+  - 50% deposit today (₱12,500 Pilot / ₱27,500 Growth) + split remaining 50% across Months 2–4 alongside the monthly software plan via **MariBank / GCash** *(optional Polar card auto-billing starting Month 5+)*.
 
 ### 2. *"Gusto muna namin i-try lang nang maliit, no big setup fee."*
 - Pivot cleanly to the **Starter Plan**:
