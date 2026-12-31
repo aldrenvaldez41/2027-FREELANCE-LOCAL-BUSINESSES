@@ -4,7 +4,7 @@ Use these copy-paste payloads with Antigravity to replicate and fuse 2 live Fram
 
 ---
 
-## 1. Zero-Effort Copy-Paste Payloads
+## 1. Zero-Effort Copy-Paste Payloads *(Plan-Driven)*
 
 ### Option 1: Full Auto-Fuse *(Recommended — Blueprint first, 1-word approval)*
 ```text
@@ -12,7 +12,10 @@ Auto-Fuse these 2 Framer sites and give me a Fusion Blueprint first:
 Site A: [paste URL #1]
 Site B: [paste URL #2]
 Target Client: [Client Name + Niche + Location]
+Repo / Slug: [e.g., brightsmile-dental]
 Build Target: aldifai-core client repo (Astro + React Islands + Vanilla CSS)
+Plan: [Founding Clinic Pilot | Full AI Growth Engine]
+Client Intake: [paste price list / hours / doctors / FB URL — or "Use realistic demo data"]
 ```
 
 ### Option 2: The 1-Sentence Shortcut *(Site A = Look & Vibe, Site B = Layout & Sections)*
@@ -21,7 +24,10 @@ Fuse these 2 Framer sites using Site A's look & vibe (colors, fonts, spacing) wi
 Site A (Vibe): [paste URL #1]
 Site B (Layout): [paste URL #2]
 Target Client: [Client Name + Niche + Location]
+Repo / Slug: [e.g., brightsmile-dental]
 Build Target: aldifai-core client repo (Astro + React Islands + Vanilla CSS)
+Plan: [Founding Clinic Pilot | Full AI Growth Engine]
+Client Intake: [paste raw notes or "Use realistic demo data"]
 ```
 
 ### Option 3: Skip the Blueprint — Build Draft 1 Immediately *(Fastest — react to a live build)*
@@ -30,12 +36,39 @@ Auto-Fuse these 2 Framer sites and build Draft 1 right away (skip the blueprint)
 Site A: [paste URL #1]
 Site B: [paste URL #2]
 Target Client: [Client Name + Niche + Location]
+Repo / Slug: [e.g., brightsmile-dental]
 Build Target: aldifai-core client repo (Astro + React Islands + Vanilla CSS)
+Plan: [Founding Clinic Pilot | Full AI Growth Engine]
+Client Intake: [paste raw notes or "Use realistic demo data"]
 ```
 
 ---
 
-## 2. How This Connects with `aldifai-core`
+## 2. Plan-Driven Scaffolding (`PLAN_TIER` + `scripts/init-client.mjs`)
+
+After cloning `aldifai-core` for a new client, run one command to lock in their plan, `/crew` tabs, crons, and `wrangler.jsonc`:
+
+```bash
+node scripts/init-client.mjs \
+  --slug brightsmile-dental \
+  --name "BrightSmile Dental Clinic" \
+  --niche "Dental Clinic" \
+  --location "Makati, Metro Manila" \
+  --domain brightsmile.ph \
+  --plan founding_pilot   # or: growth_engine
+```
+
+| Plan | `PLAN_TIER` | `/crew` Tabs Shown | Crons & Secrets |
+| :--- | :--- | :--- | :--- |
+| **Founding Clinic Pilot** *(₱25k + ₱8k/mo)* | `founding_pilot` | **Front Desk Mode:** `Unified Inbox`, `Bookings`, `Leads`, `Business Profile` *(31 agents hidden)* | `crons: []` · `GEMINI_API_KEY`, `RESEND_API_KEY`, `ADMIN_API_TOKEN` (+ optional Outstand/Meta) |
+| **Full AI Growth Engine** *(₱55k + ₱12k/mo)* | `growth_engine` | **Full Command Center:** All 9 tabs (agency-only B2B agents auto-hidden) | Hourly cron · Tier 1 + `POSTFLARE_API_KEY` (+ optional Outstand/AIMLAPI) |
+| **Starter Plan** *(₱0 + ₱5k/mo)* | *(No site repo)* | Postflare workspace + Messenger AI auto-responder only | Postflare + Meta only |
+
+*Upgrading a client from Pilot → Growth Engine later is a 1-line change (`PLAN_TIER: "growth_engine"` in `wrangler.jsonc`) + `npx wrangler secret put POSTFLARE_API_KEY` — zero rebuild.*
+
+---
+
+## 3. How This Connects with `aldifai-core`
 
 **`aldifai-core` is the engine; Framer Fusion is the custom frontend skin.**
 
